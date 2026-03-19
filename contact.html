@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Contact Me</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(to right, #eef2f7, #dce6f1);
+        margin: 0;
+        padding: 40px;
+        color: #2c3e50;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      p {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      form {
+        background: white;
+        padding: 25px;
+        width: 320px;
+        margin: auto;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-top: 10px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccd6dd;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #5dade2;
+        outline: none;
+        box-shadow: 0 0 5px rgba(93, 173, 226, 0.5);
+      }
+
+      input[type="submit"] {
+        margin-top: 15px;
+        background: #5dade2;
+        color: white;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      input[type="submit"]:hover {
+        background: #3498db;
+      }
+
+      a {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #2e86c1;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+
+    <script>
+      function checkForm() {
+        var name = document.forms["contactForm"]["fullname"].value;
+        var email = document.forms["contactForm"]["email"].value;
+        var country = document.forms["contactForm"]["country"].value;
+        var comments = document.forms["contactForm"]["comments"].value;
+
+        if (name == "" || email == "" || country == "" || comments == "") {
+          alert("Please fill in all the fields.");
+          return false;
+        }
+
+        alert("Form submitted successfully!");
+        return true;
+      }
+    </script>
+  </head>
+
+  <body>
+    <h1>Contact Me</h1>
+
+    <p>Please fill out the form below to contact me.</p>
+
+    <form name="contactForm" onsubmit="return checkForm();">
+      Full Name:<br />
+      <input type="text" name="fullname" /><br /><br />
+
+      Email Address:<br />
+      <input type="email" name="email" /><br /><br />
+
+      Country:<br />
+      <input type="text" name="country" /><br /><br />
+
+      Comments:<br />
+      <textarea name="comments"></textarea><br /><br />
+
+      <input type="submit" value="Submit" />
+    </form>
+
+    <br />
+
+    <a href="index.html">Back to Home Page</a>
+  </body>
+</html>
